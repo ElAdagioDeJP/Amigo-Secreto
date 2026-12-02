@@ -49,7 +49,7 @@ async function AdminRoomContent({
 
   return (
     <PageShell
-      className="max-w-5xl"
+      widthClassName="max-w-7xl"
       right={
         <Badge variant="outline" className="hidden gap-1 sm:inline-flex">
           <LockKeyhole className="size-3" />
@@ -59,21 +59,30 @@ async function AdminRoomContent({
     >
       <div className="space-y-4 sm:space-y-5">
         <AdminHeader room={room} />
-        <StatsSection stats={stats} />
-        <ParticipantsSection
-          slug={slug}
-          participants={participants}
-          status={room.status}
-        />
-        <AddParticipantSection slug={slug} sealed={sealed} />
-        <ExclusionsSection
-          slug={slug}
-          participants={participants}
-          exclusions={exclusions}
-          sealed={sealed}
-        />
-        <SettingsSection room={room} />
-        <DrawSection room={room} stats={stats} />
+
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-[1.55fr_1fr] lg:items-start">
+          <div className="space-y-4 sm:space-y-5">
+            <StatsSection stats={stats} />
+            <ParticipantsSection
+              slug={slug}
+              participants={participants}
+              status={room.status}
+            />
+            <AddParticipantSection slug={slug} sealed={sealed} />
+          </div>
+
+          <div className="space-y-4 sm:space-y-5">
+            <DrawSection room={room} stats={stats} />
+            <ExclusionsSection
+              slug={slug}
+              participants={participants}
+              exclusions={exclusions}
+              sealed={sealed}
+            />
+            <SettingsSection room={room} />
+          </div>
+        </div>
+
         <p className="px-1 pb-2 text-center text-xs leading-relaxed text-muted-foreground">
           Este panel nunca muestra quién le tocó a quién. Ni desde aquí se
           puede ver el mapa completo.
@@ -113,20 +122,29 @@ function MissingAccess() {
 
 function AdminFallback() {
   return (
-    <PageShell className="max-w-5xl">
+    <PageShell widthClassName="max-w-7xl">
       <div
         className="animate-pulse space-y-4"
         aria-busy="true"
         aria-label="Cargando panel"
       >
         <div className="h-40 rounded-xl border bg-card" />
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="h-20 rounded-xl border bg-card" />
-          <div className="h-20 rounded-xl border bg-card" />
-          <div className="h-20 rounded-xl border bg-card" />
+        <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
+          <div className="space-y-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="h-20 rounded-xl border bg-card" />
+              <div className="h-20 rounded-xl border bg-card" />
+              <div className="h-20 rounded-xl border bg-card" />
+            </div>
+            <div className="h-52 rounded-xl border bg-card" />
+            <div className="h-40 rounded-xl border bg-card" />
+          </div>
+          <div className="space-y-4">
+            <div className="h-32 rounded-xl border bg-card" />
+            <div className="h-40 rounded-xl border bg-card" />
+            <div className="h-36 rounded-xl border bg-card" />
+          </div>
         </div>
-        <div className="h-52 rounded-xl border bg-card" />
-        <div className="h-40 rounded-xl border bg-card" />
       </div>
     </PageShell>
   );
