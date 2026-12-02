@@ -17,6 +17,9 @@ services:
       APP_SECRET: ${APP_SECRET}
     expose:
       - "3000"
+    networks:
+      - dokploy-network
+      - internal
 
   postgres:
     image: postgres:17-alpine
@@ -32,6 +35,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - internal
 
   redis:
     image: redis:7-alpine
@@ -44,6 +49,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    networks:
+      - internal
+
+networks:
+  dokploy-network:
+    external: true
+  internal:
+    internal: true
 
 volumes:
   postgres-data:
