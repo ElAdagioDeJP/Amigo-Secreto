@@ -114,7 +114,7 @@ export default function Home() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="relative z-10 -mt-12 mx-auto w-[88%] lg:absolute lg:-bottom-16 lg:-left-10 lg:mt-0 lg:w-[72%] lg:-rotate-1">
+            <div className="relative z-10 -mt-10 mx-auto w-[86%] lg:-mt-12 lg:w-[84%]">
               <RoomPreview />
             </div>
           </div>

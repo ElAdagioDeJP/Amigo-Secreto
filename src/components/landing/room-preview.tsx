@@ -1,6 +1,3 @@
-"use client";
-
-import { AnimatedList } from "@/components/ui/animated-list";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Lock, Users } from "lucide-react";
@@ -33,11 +30,15 @@ export function RoomPreview() {
 
       <Separator className="my-4" />
 
-      <AnimatedList delay={650} className="items-stretch gap-2">
-        {people.map((person) => (
+      <div className="flex flex-col items-stretch gap-2">
+        {people.map((person, index) => (
           <div
             key={person.name}
-            className="flex w-full items-center gap-3 rounded-xl border bg-background/60 px-3 py-2"
+            className="flex w-full animate-in items-center gap-3 rounded-xl border bg-background/60 px-3 py-2 fade-in slide-in-from-bottom-1 duration-500"
+            style={{
+              animationDelay: `${index * 70}ms`,
+              animationFillMode: "both",
+            }}
           >
             <span className="grid size-8 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
               {person.initials}
@@ -48,7 +49,7 @@ export function RoomPreview() {
             </span>
           </div>
         ))}
-      </AnimatedList>
+      </div>
 
       <div className="mt-4 flex items-center justify-between rounded-xl bg-secondary/70 px-3 py-2">
         <span className="text-xs text-muted-foreground">Mínimo</span>
@@ -57,7 +58,7 @@ export function RoomPreview() {
 
       <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
         <Lock className="size-3.5" />
-        Nadie ve el mapa completo
+        Nadie ve la lista completa
       </div>
     </div>
   );
