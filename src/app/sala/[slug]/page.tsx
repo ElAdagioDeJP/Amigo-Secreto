@@ -16,10 +16,10 @@ export async function generateMetadata({
     return { title: "Sala no encontrada" };
   }
 
-  const description = `${data.participants.length} personas en la lista. Mínimo ${formatMoney(
+  const description = `Mínimo ${formatMoney(
     data.room.minAmountCents,
     data.room.currency,
-  )}. Sorteo secreto: nadie ve la lista completa.`;
+  )}. Abre tu link personal y descubre a quién le regalas. Sorteo secreto: nadie más ve la lista.`;
 
   return {
     title: data.room.name,

@@ -1,5 +1,6 @@
 import { CalendarClock, Coins, Hourglass, Lock } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
+import { RevealCountdown } from "@/components/room/reveal-countdown";
 import { RevealCard } from "@/components/room/reveal-card";
 import { RoomStatusBadge } from "@/components/room/room-status-badge";
 import { WishlistEditor } from "@/components/room/wishlist-editor";
@@ -84,6 +85,9 @@ function WaitingCard({ room }: { room: RoomHeader }) {
               ? "La lista sigue abierta. Cuando el organizador la cierre y haga el sorteo, aquí vas a ver a quién le regalas."
               : "La lista ya cerró. En cuanto el organizador haga el sorteo, aquí vas a ver a quién le regalas."}
           </p>
+          {room.revealMode === "scheduled" && room.revealAt ? (
+            <RevealCountdown revealAt={room.revealAt} />
+          ) : null}
         </div>
       </CardContent>
     </Card>
@@ -108,6 +112,7 @@ function ScheduledCard({ revealAt }: { revealAt: Date }) {
             El sorteo ya se hizo. Tu papel está guardado y sellado hasta esa
             fecha.
           </p>
+          <RevealCountdown revealAt={revealAt} />
         </div>
       </CardContent>
     </Card>

@@ -1,4 +1,5 @@
-import { CalendarClock, Gift, Link as LinkIcon, LockKeyhole } from "lucide-react";
+import { CalendarClock, Gift, Link as LinkIcon, PartyPopper } from "lucide-react";
+import { LinkButton } from "@/components/link-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDateTime, formatMoney } from "@/lib/format";
@@ -61,9 +62,10 @@ export function AdminHeader({ room }: { room: RoomHeader }) {
               </Badge>
             </div>
           </div>
-          <span className="hidden shrink-0 place-items-center rounded-2xl bg-primary/10 p-3 text-primary sm:grid">
-            <LockKeyhole className="size-5" />
-          </span>
+          <LinkButton href={`/sala/${room.slug}`} className="shrink-0 gap-2">
+            <PartyPopper className="size-4" />
+            Ver mi papel
+          </LinkButton>
         </div>
 
         <div className="rounded-xl border bg-background/60 p-3">
