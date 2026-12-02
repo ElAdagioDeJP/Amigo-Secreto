@@ -1,6 +1,21 @@
 # Amigo Secreto
 
+[![CI](https://github.com/ElAdagioDeJP/Amigo-Secreto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ElAdagioDeJP/Amigo-Secreto/actions/workflows/ci.yml)
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19.3.1-087EA4?logo=react&logoColor=white)](https://react.dev)
+[![Bun](https://img.shields.io/badge/Bun-1.4.2-fbf0df?logo=bun&logoColor=000)](https://bun.sh)
+[![Postgres](https://img.shields.io/badge/Postgres-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Drizzle](https://img.shields.io/badge/Drizzle_ORM-0.45-C5F74F?logo=drizzle&logoColor=000)](https://orm.drizzle.team)
+
 Amigo secreto para oficina o familia. Se crea una sala, se define el monto mínimo, se cierra la lista y se sortea. Nadie ve el mapa completo, ni quien organiza.
+
+![Landing](docs/landing.png)
+
+<p align="center">
+  <img src="docs/reveal.png" width="320" alt="Tu papel" />
+</p>
+
 
 ## Stack
 
