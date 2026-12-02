@@ -8,7 +8,9 @@
 [![Postgres](https://img.shields.io/badge/Postgres-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Drizzle](https://img.shields.io/badge/Drizzle_ORM-0.45-C5F74F?logo=drizzle&logoColor=000)](https://orm.drizzle.team)
 
-Amigo secreto para oficina o familia. Se crea una sala, se define el monto mínimo, se cierra la lista y se sortea. Nadie ve el mapa completo, ni quien organiza.
+Amigo secreto para oficina o familia. Se crea una sala, se define el monto mínimo, se cierra la lista y se sortea. Nadie ve la lista completa, ni quien organiza.
+
+**En vivo:** [amigosecreto.delfostrading.com](https://amigosecreto.delfostrading.com)
 
 ![Landing](docs/landing.png)
 
