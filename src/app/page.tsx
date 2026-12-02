@@ -1,69 +1,187 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Gift, KeyRound, Shuffle, Sparkles } from "lucide-react";
+import { RoomPreview } from "@/components/landing/room-preview";
+import { LinkButton } from "@/components/link-button";
+import { Badge } from "@/components/ui/badge";
+
+const steps = [
+  {
+    icon: Gift,
+    title: "Crea la sala",
+    body: "Ponle nombre, define el monto mínimo y decide si el sobre se abre al instante o a la hora que elijas.",
+  },
+  {
+    icon: KeyRound,
+    title: "Llena la lista",
+    body: "Agrega a quienes ya sabes. Los que falten entran solos con el link mientras la lista siga abierta.",
+  },
+  {
+    icon: Shuffle,
+    title: "Sortea y reparte",
+    body: "La baraja se revuelve una vez. Cada persona recibe un link personal con su papel. No hay vuelta atrás.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="grain flex-1">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+        <Link href="/" className="flex items-center gap-2">
+          <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
+            <Gift className="size-4" />
+          </span>
+          <span className="font-heading text-lg font-semibold">
+            Amigo Secreto
+          </span>
+        </Link>
+        <nav className="flex items-center gap-2">
+          <LinkButton
+            href="#como-funciona"
+            variant="ghost"
+            className="hidden sm:inline-flex"
+          >
+            Cómo funciona
+          </LinkButton>
+          <LinkButton href="/crear">Crear sala</LinkButton>
+        </nav>
+      </header>
+
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:pb-28">
+        <div>
+          <Badge
+            variant="outline"
+            className="mb-6 gap-1.5 border-gold/50 bg-gold/10 text-gold-foreground"
+          >
+            <Sparkles className="size-3.5" />
+            Sorteo cifrado de punta a punta
+          </Badge>
+
+          <h1 className="text-balance font-heading text-5xl leading-[1.05] tracking-tight sm:text-6xl">
+            El amigo secreto que ni tú puedes espiar.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Crea una sala, invita con un link y reparte los papeles en segundos.
+            El sorteo no deja una lista escondida en ningún lado. Ni quien
+            organiza puede ver quién le toca a quién.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href="/crear" size="lg" className="group">
+              Crear una sala
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </LinkButton>
+            <LinkButton href="/unirse" size="lg" variant="outline">
+              Ya me invitaron
+            </LinkButton>
+          </div>
+
+          <p className="mt-5 text-sm text-muted-foreground">
+            Sin cuentas. Sin correos. Toma dos minutos desde el celular.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="flex justify-center lg:justify-end">
+          <RoomPreview />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section
+        id="como-funciona"
+        className="border-y bg-card/60 py-20 lg:py-24"
+      >
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Cómo funciona
+            </p>
+            <h2 className="mt-3 text-balance font-heading text-4xl leading-tight">
+              Tres pasos y el grupo ya tiene regalo.
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {steps.map((step, index) => (
+              <article
+                key={step.title}
+                className="relative rounded-2xl border bg-background p-6"
+              >
+                <span className="font-heading text-5xl text-border">
+                  0{index + 1}
+                </span>
+                <step.icon className="mt-4 size-5 text-primary" />
+                <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 lg:py-24">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              El secreto
+            </p>
+            <h2 className="mt-3 text-balance font-heading text-4xl leading-tight">
+              Top secret no es una promesa. Es cómo está guardado.
+            </h2>
+            <p className="mt-5 text-muted-foreground">
+              El sorteo no produce una tabla que alguien pueda consultar. Cada
+              papel se cifra por separado con una llave que no vive en la base de
+              datos. Sin el link de la persona, no hay nada que leer.
+            </p>
+
+            <ul className="mt-6 space-y-3 text-sm">
+              {[
+                "Nadie se regala a sí mismo.",
+                "Puedes excluir parejas o roommates.",
+                "El sorteo se sella cuando la primera persona abre su sobre.",
+                "El organizador tampoco tiene una pantalla con las respuestas.",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-gold" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-3xl border bg-card p-6 font-mono text-xs leading-relaxed text-muted-foreground shadow-sm">
+            <div className="mb-4 flex items-center gap-2 text-foreground">
+              <span className="size-2 rounded-full bg-destructive/70" />
+              <span className="size-2 rounded-full bg-gold" />
+              <span className="size-2 rounded-full bg-primary/60" />
+              <span className="ml-2 text-[11px] uppercase tracking-[0.18em]">
+                assignments
+              </span>
+            </div>
+            <p>giver: ana-ruiz</p>
+            <p className="break-all text-foreground">
+              v1.9sQ2m5K8xTn0pR4wY7bL3cH6dF1gJ2kM5nP8qS4tV7w=
+            </p>
+            <p className="mt-3">giver: beto-salas</p>
+            <p className="break-all text-foreground">
+              v1.4dF7hJ1kN6qR9tW2yA5cE8gL0mP3sV6zB1xK4nD7rT9u=
+            </p>
+            <p className="mt-4 border-t pt-4">
+              No hay columna receiver_id. No hay query que devuelva el mapa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t py-10">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
+          <p>Hecho para la oficina, la familia y el grupo que deja todo para el 24.</p>
+          <Link href="/crear" className="font-medium text-foreground hover:underline">
+            Crear una sala
+          </Link>
+        </div>
+      </footer>
+    </main>
   );
 }
