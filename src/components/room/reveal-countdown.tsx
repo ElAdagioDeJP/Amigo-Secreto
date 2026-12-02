@@ -22,12 +22,7 @@ function partsUntil(target: number, now: number): Parts {
   };
 }
 
-const LABELS: { key: keyof Parts; label: string }[] = [
-  { key: "days", label: "días" },
-  { key: "hours", label: "horas" },
-  { key: "minutes", label: "min" },
-  { key: "seconds", label: "seg" },
-];
+const pad = (value: number) => String(value).padStart(2, "0");
 
 export function RevealCountdown({ revealAt }: { revealAt: Date }) {
   const target = revealAt.getTime();
@@ -59,23 +54,25 @@ export function RevealCountdown({ revealAt }: { revealAt: Date }) {
 
   return (
     <div className="mt-3">
-      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-        {done ? "Es la hora" : "Tu amigo secreto se revela en"}
+      <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        {done ? "Es la hora" : "Se revela en"}
       </p>
-      <div className="mt-2 flex flex-wrap gap-2" aria-hidden="true">
-        {LABELS.map(({ key, label }) => (
-          <div
-            key={key}
-            className="min-w-16 rounded-xl border border-gold/40 bg-gold/10 px-3 py-2 text-center"
-          >
-            <p className="font-heading text-2xl leading-none tabular-nums">
-              {parts ? parts[key] : "--"}
-            </p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              {label}
-            </p>
-          </div>
-        ))}
+      <div className="mt-1.5 inline-flex flex-col rounded-xl border border-gold/25 bg-primary px-3 py-2 text-primary-foreground shadow-sm">
+        <div
+          className="flex items-baseline gap-0.5 font-mono text-2xl leading-none tabular-nums tracking-tight text-gold"
+          aria-hidden="true"
+        >
+          <span>{parts ? pad(parts.days) : "--"}</span>
+          <span className="text-gold/50">:</span>
+          <span>{parts ? pad(parts.hours) : "--"}</span>
+          <span className="text-gold/50">:</span>
+          <span>{parts ? pad(parts.minutes) : "--"}</span>
+          <span className="text-gold/50">:</span>
+          <span>{parts ? pad(parts.seconds) : "--"}</span>
+        </div>
+        <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-primary-foreground/55">
+          días · horas · min · seg
+        </p>
       </div>
       <p className="sr-only">
         El reveal está programado para {formatDateTime(revealAt)}.
