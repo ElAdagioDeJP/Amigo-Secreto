@@ -8,6 +8,13 @@
       "when": 1796177714597,
       "tag": "0000_majestic_venom",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796178200832,
+      "tag": "0001_brave_ravenous",
+      "breakpoints": true
     }
   ]
 }

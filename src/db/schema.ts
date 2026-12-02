@@ -54,6 +54,7 @@ export const participants = pgTable(
     displayName: text("display_name").notNull(),
     tokenHash: text("token_hash").notNull(),
     isOrganizer: boolean("is_organizer").notNull().default(false),
+    claimedAt: timestamptz("claimed_at"),
     viewedAt: timestamptz("viewed_at"),
     joinedAt: timestamptz("joined_at").notNull().defaultNow(),
   },
