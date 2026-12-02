@@ -1,4 +1,4 @@
-import { redis } from "./redis";
+import { getRedis } from "./redis";
 
 type RateLimitInput = {
   key: string;
@@ -12,6 +12,7 @@ export async function rateLimit({
   windowSeconds,
 }: RateLimitInput): Promise<boolean> {
   try {
+    const redis = getRedis();
     const redisKey = `rl:${key}`;
     const count = await redis.incr(redisKey);
 

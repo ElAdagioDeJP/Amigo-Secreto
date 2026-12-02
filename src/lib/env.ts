@@ -1,19 +1,27 @@
-import { z } from "zod";
+function required(name: string): string {
+  const value = process.env[name];
 
-const envSchema = z.object({
-  DATABASE_URL: z.string().min(1),
-  REDIS_URL: z.string().min(1),
-  APP_SECRET: z.string().min(16),
-});
+  if (!value) {
+    throw new Error(`Falta la variable de entorno ${name}`);
+  }
 
-const parsed = envSchema.safeParse(process.env);
-
-if (!parsed.success) {
-  throw new Error(
-    `Variables de entorno inválidas: ${parsed.error.issues
-      .map((issue) => issue.path.join("."))
-      .join(", ")}`,
-  );
+  return value;
 }
 
-export const env = parsed.data;
+export const env = {
+  get DATABASE_URL() {
+    return required("DATABASE_URL");
+  },
+  get REDIS_URL() {
+    return required("REDIS_URL");
+  },
+  get APP_SECRET() {
+    const value = required("APP_SECRET");
+
+    if (value.length < 16) {
+      throw new Error("APP_SECRET debe tener al menos 16 caracteres");
+    }
+
+    return value;
+  },
+};
