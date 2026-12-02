@@ -71,14 +71,11 @@ bun run dev
 
 ## Deploy (Dokploy)
 
-El contenedor corre `db-migrate && db-verify && server.js`. Si `verify` falla, Dokploy deja viva la versión anterior.
+Ya está desplegado en [amigosecreto.delfostrading.com](https://amigosecreto.delfostrading.com): proyecto **Amigo Secreto**, servicio Compose, repo `main` y `docker-compose.prod.yml`.
 
-1. Crea un proyecto en Dokploy sobre `167.235.150.81`.
-2. Usa `docker-compose.prod.yml` como fuente. Define `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` y `APP_SECRET`.
-3. Apunta el dominio `amigosecreto.delfostrading.com` al servicio `app`, puerto `3000`.
-4. El health check es `GET /api/health`.
+Para actualizar: push a `main` y pulsa **Redeploy** en Dokploy. El contenedor corre `db-migrate && db-verify && server.js`. Si `verify` falla, Dokploy deja viva la versión anterior.
 
-`delfostrading.com` y el subdominio ya resuelven al servidor.
+Variables del compose: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `APP_SECRET`. El dominio apunta al servicio `app` en el puerto `3000`. El health check es `GET /api/health`.
 
 ## Estructura
 
