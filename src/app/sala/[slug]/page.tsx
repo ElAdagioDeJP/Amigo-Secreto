@@ -19,7 +19,7 @@ export async function generateMetadata({
   const description = `${data.participants.length} personas en la lista. Mínimo ${formatMoney(
     data.room.minAmountCents,
     data.room.currency,
-  )}. Sorteo cifrado, ni el organizador ve el mapa.`;
+  )}. Sorteo secreto: nadie ve la lista completa.`;
 
   return {
     title: data.room.name,

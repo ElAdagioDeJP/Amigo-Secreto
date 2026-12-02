@@ -30,7 +30,7 @@ import {
 } from "@/server/session";
 import type { FormState } from "@/server/types";
 
-const CURRENCIES = ["MXN", "USD", "EUR"] as const;
+const CURRENCIES = ["USD", "MXN", "EUR"] as const;
 const REVEAL_MODES = ["instant", "scheduled"] as const;
 
 async function clientIp() {

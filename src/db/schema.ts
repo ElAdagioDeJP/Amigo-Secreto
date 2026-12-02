@@ -21,7 +21,7 @@ export const rooms = pgTable(
     slug: text("slug").notNull(),
     name: text("name").notNull(),
     adminTokenHash: text("admin_token_hash").notNull(),
-    currency: char("currency", { length: 3 }).notNull().default("MXN"),
+    currency: char("currency", { length: 3 }).notNull().default("USD"),
     minAmountCents: integer("min_amount_cents").notNull().default(0),
     status: text("status", { enum: ["open", "closed", "drawn"] })
       .notNull()

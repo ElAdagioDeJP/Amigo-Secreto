@@ -52,7 +52,7 @@ export function RoomPreview() {
 
       <div className="mt-4 flex items-center justify-between rounded-xl bg-secondary/70 px-3 py-2">
         <span className="text-xs text-muted-foreground">Mínimo</span>
-        <span className="text-sm font-semibold">500 MXN</span>
+        <span className="text-sm font-semibold">500 USD</span>
       </div>
 
       <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">

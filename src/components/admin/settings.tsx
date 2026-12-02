@@ -18,8 +18,8 @@ import type { RevealMode, RoomHeader } from "@/server/types";
 import { Section } from "./section";
 
 const CURRENCIES = [
-  { value: "MXN", label: "MXN · Peso mexicano" },
   { value: "USD", label: "USD · Dólar" },
+  { value: "MXN", label: "MXN · Peso mexicano" },
   { value: "EUR", label: "EUR · Euro" },
 ];
 

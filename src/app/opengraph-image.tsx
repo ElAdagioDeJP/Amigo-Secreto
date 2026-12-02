@@ -96,7 +96,7 @@ export default function OpengraphImage() {
                 color: "#D9A441",
               }}
             >
-              TOP SECRET
+              SOLO TÚ
             </div>
             <div
               style={{
@@ -107,7 +107,7 @@ export default function OpengraphImage() {
                 color: "#F7F3EA",
               }}
             >
-              Cada papel se cifra por separado.
+              Solo tú ves tu papel.
             </div>
           </div>
 

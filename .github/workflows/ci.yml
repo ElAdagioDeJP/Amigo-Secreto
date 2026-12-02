@@ -48,6 +48,9 @@ jobs:
       - name: Instalar dependencias
         run: bun install --frozen-lockfile
 
+      - name: Generar tipos de rutas
+        run: bunx next typegen
+
       - name: Tipos
         run: bunx tsc --noEmit
 

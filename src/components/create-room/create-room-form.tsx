@@ -186,12 +186,12 @@ export function CreateRoomForm() {
                 <select
                   id="currency"
                   name="currency"
-                  defaultValue="MXN"
+                  defaultValue="USD"
                   aria-label="Moneda"
                   className="h-11 w-24 appearance-none rounded-lg border border-input bg-background px-3 pr-8 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
                 >
-                  <option value="MXN">MXN</option>
                   <option value="USD">USD</option>
+                  <option value="MXN">MXN</option>
                   <option value="EUR">EUR</option>
                 </select>
                 <ChevronDown

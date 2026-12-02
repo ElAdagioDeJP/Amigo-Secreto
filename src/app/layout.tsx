@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     siteName: "Amigo Secreto",
     title: "Amigo Secreto",
     description:
-      "Sorteo cifrado de punta a punta. Nadie ve el mapa completo, ni quien organiza.",
+      "Una sala, un link y listo. Nadie ve la lista completa, ni quien organiza.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
     title: "Amigo Secreto",
     description:
-      "Sorteo cifrado de punta a punta. Nadie ve el mapa completo, ni quien organiza.",
+      "Una sala, un link y listo. Nadie ve la lista completa, ni quien organiza.",
   },
 };
 
