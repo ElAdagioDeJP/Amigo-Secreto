@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amigo Secreto
 
-## Getting Started
+Amigo secreto para oficina o familia. Se crea una sala, se define el monto mínimo, se cierra la lista y se sortea. Nadie ve el mapa completo, ni quien organiza.
 
-First, run the development server:
+## Stack
+
+- Next.js 16.4.6 (App Router) + React 19.3.1
+- Tailwind 4.3.5, shadcn (base-nova), magicui
+- TypeScript 6.0.3, ESLint 10
+- Postgres 17 + Drizzle ORM
+- Redis 7 para rate limit
+- Bun 1.4 como package manager
+- Vitest para el núcleo, Playwright para el flujo
+
+## Cómo se guarda el secreto
+
+El sorteo produce una permutación en memoria. Cada receptor se cifra por separado con AES-256-GCM usando una llave derivada de `APP_SECRET` y el `room_id` con HKDF-SHA256. La tabla `assignments` no tiene columna `receiver_id`: solo `giver_id` y `ciphertext`.
+
+Sin `APP_SECRET` no hay mapa, aunque alguien lea toda la base. El receptor se descifra únicamente en la petición que trae el token personal de quien regala y que pasa la compuerta de reveal.
+
+## Local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
+bun install
+bun run db:up        # Postgres en 55433, Redis en 6380
+bun run db:migrate
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`APP_SECRET` debe tener al menos 16 caracteres. En producción usa uno generado con `openssl rand -hex 32`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Qué hace |
+| --- | --- |
+| `bun run dev` | Servidor de desarrollo |
+| `bun run build` | Build de producción (corre `db:check` antes) |
+| `bun run test` | Tests del núcleo de sorteo, cifrado y tokens |
+| `bun run test:e2e` | Playwright del camino dorado |
+| `bun run db:up` / `db:down` | Levanta o baja Postgres y Redis |
+| `bun run db:generate` | Genera una migración desde `src/db/schema.ts` |
+| `bun run db:check` | Verifica que el historial de migraciones no tenga conflictos |
+| `bun run db:migrate` | Aplica migraciones bajo un advisory lock |
+| `bun run db:verify` | Falla si la base no tiene exactamente las migraciones del repo |
+| `bun run db:reset` | Borra los volúmenes y vuelve a migrar |
 
-## Learn More
+## Candados de migraciones
 
-To learn more about Next.js, take a look at the following resources:
+1. `drizzle-kit generate` es el único camino para cambiar el esquema. `push` no existe como script.
+2. `drizzle-kit check` corre en `prebuild` y detecta migraciones duplicadas o en conflicto.
+3. `scripts/db-migrate.mjs` aplica con `pg_advisory_lock`, así dos contenedores no migran a la vez.
+4. `scripts/db-verify.mjs` compara el journal contra `drizzle.__drizzle_migrations`. Si falta una migración o sobra una, el contenedor no arranca.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy (Dokploy)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El contenedor corre `db-migrate && db-verify && server.js`. Si `verify` falla, Dokploy deja viva la versión anterior.
 
-## Deploy on Vercel
+1. Crea un proyecto en Dokploy sobre `167.235.150.81`.
+2. Usa `docker-compose.prod.yml` como fuente. Define `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` y `APP_SECRET`.
+3. Apunta el dominio `amigosecreto.delfostrading.com` al servicio `app`, puerto `3000`.
+4. El health check es `GET /api/health`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`delfostrading.com` y el subdominio ya resuelven al servidor.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura
+
+```
+src/app          rutas y server actions
+src/server       lógica de salas, sesiones y sorteo
+src/lib          crypto, draw, tokens, rate limit
+src/db           esquema y cliente de Drizzle
+scripts          migración, verificación y flujo de prueba
+drizzle          migraciones SQL generadas
+e2e              Playwright del camino dorado
+```
