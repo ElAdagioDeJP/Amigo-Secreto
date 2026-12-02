@@ -19,12 +19,28 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://amigosecreto.delfostrading.com"),
   title: {
     default: "Amigo Secreto",
     template: "%s · Amigo Secreto",
   },
   description:
     "Organiza tu amigo secreto en minutos. Sorteo secreto de verdad: ni el organizador sabe quién le toca a quién.",
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: "Amigo Secreto",
+    title: "Amigo Secreto",
+    description:
+      "Sorteo cifrado de punta a punta. Nadie ve el mapa completo, ni quien organiza.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Amigo Secreto",
+    description:
+      "Sorteo cifrado de punta a punta. Nadie ve el mapa completo, ni quien organiza.",
+  },
 };
 
 export const instant = false;

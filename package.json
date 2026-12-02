@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "npm run db:check",
+    "prebuild": "bun run db:check",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -18,7 +18,7 @@
     "db:check": "drizzle-kit check",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:verify": "node scripts/db-verify.mjs",
-    "db:reset": "docker compose down -v && docker compose up -d --wait && npm run db:migrate"
+    "db:reset": "docker compose down -v && docker compose up -d --wait && bun run db:migrate"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
